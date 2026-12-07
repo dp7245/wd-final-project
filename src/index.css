@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --font-primary: 'Cormorant Garamond', Georgia, serif;
+  --font-secondary: 'Overpass', system-ui, -apple-system, sans-serif;
+  --font-accent: 'IBM Plex Sans', sans-serif;
+  --green: #0E3B2D;
+  --green-deep: #0A2D22;
+  --green-mid: #174D3B;
+  --green-glow: rgba(14, 59, 45, 0.3);
+  --gold: #C9A050;
+  --gold-light: #E8C88A;
+  --gold-glow: rgba(201, 160, 80, 0.25);
+  --cream: #FAF8F3;
+  --cream-dark: #F0ECE3;
+  --white: #FFFFFF;
+  --charcoal: #1A1A1A;
+  --muted: #6B6B6B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    background-color: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-primary);
+}
+
+.font-body {
+  font-family: var(--font-secondary);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* Marquee & Interior Scroll Tracks */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes interiorStripScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-interior-strip {
+  display: flex;
+  width: max-content;
+  animation: interiorStripScroll 38s linear infinite;
+}
+
+.interior-strip-wrapper:hover .animate-interior-strip {
+  animation-play-state: paused;
+}
+
+/* Floating Heritage Badge */
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-badge {
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+/* Gold underline hover for nav links */
+.nav-underline-link {
+  position: relative;
+}
+
+.nav-underline-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-underline-link:hover::after,
+.nav-underline-link.active::after {
+  width: 100%;
+}
+
+/* Gold fill sweep button matching inspiration */
+.btn-gold-sweep {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--gold);
+  color: var(--green-deep);
+  border: 2px solid var(--gold);
+  transition: color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-gold-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--green-deep);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-gold-sweep:hover::before {
+  transform: translateX(0);
+}
+
+.btn-gold-sweep:hover {
+  color: var(--gold);
+  box-shadow: 0 10px 30px var(--gold-glow);
+}
+
+/* Scroll Indicator Pulse Line */
+@keyframes scrollDrop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+
+/* Subtle Ken Burns hero scale */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsZoom 9s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-interior-strip,
+  .animate-float-badge,
+  .animate-scroll-line,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}

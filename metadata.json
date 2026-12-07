@@ -1,0 +1,8 @@
+{
+  "name": "Cafe Bengaluru — Taste of South",
+  "description": "Authentic Karnataka and South Indian pure-vegetarian cafe in Mahaveer Nagar, Raipur. Famous for Benne Masala Dosa, Ghee Podi Thatte Idli, and freshly brewed Filter Coffee.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
